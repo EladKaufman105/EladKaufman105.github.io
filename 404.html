@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="he" dir="rtl" data-theme="dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B0D1C"><link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png"><link rel="icon" type="image/png" sizes="64x64" href="/icons/favicon-64.png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<script>try{var t=localStorage.getItem('hub.theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<title>העמוד לא נמצא</title>
+<style>@font-face{font-family:'Allo Hebrew';src:url(/face-blur/home/fonts/allo-hebrew.woff2) format('woff2');font-weight:300 900;font-display:swap}
+:root{--coral:#ff4d6d;--cyan:#3ddcff;--violet:#8b6cff;--amber:#ffc53d;
+--motion-state:200ms;--motion-panel:280ms;--spring:cubic-bezier(0.3,1.35,0.5,1);
+--bg:#0b0d1c;--surface:#12152a;--surface-2:#171a33;--surface-3:#1f2340;--text:#eef0ff;--muted:#a5aacb;--outline:#3a4068;--outline-soft:#262a47;
+--primary:#3ddcff;--on-primary:#00262f;--primary-grad:linear-gradient(90deg,#3ddcff,#5b8cff);--primary-glow:0 6px 18px rgb(61 220 255 / .35);
+--card:rgb(23 26 51 / .66);--shadow:0 1px 2px rgb(0 0 0 / .3),0 12px 32px rgb(0 0 0 / .35);color-scheme:dark}
+:root[data-theme='light']{--bg:#f7f6fb;--surface:#fff;--surface-2:#f0eff7;--surface-3:#e8e7f2;--text:#13152b;--muted:#5a5e7a;--outline:#c6c5d6;--outline-soft:#e3e2ee;
+--primary:#0086a6;--on-primary:#fff;--primary-glow:0 6px 18px rgb(0 134 166 / .3);--card:rgb(255 255 255 / .72);--shadow:0 1px 2px rgb(19 21 43 / .06),0 12px 32px rgb(19 21 43 / .1);color-scheme:light}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text)}
+body{font:400 16px/1.6 'Allo Hebrew',system-ui,-apple-system,'Segoe UI',sans-serif;font-variation-settings:'ROND' 50;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+ background:radial-gradient(60% 40% at 90% -5%,rgb(61 220 255 / .13),transparent 70%),radial-gradient(50% 40% at 5% 0%,rgb(139 108 255 / .13),transparent 70%),var(--bg)}
+:root[data-theme='light'] body{background:radial-gradient(60% 40% at 90% -5%,rgb(0 134 166 / .1),transparent 70%),radial-gradient(50% 40% at 5% 0%,rgb(139 108 255 / .1),transparent 70%),var(--bg)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.wrap{width:min(1040px,100%);margin:0 auto;padding:0 20px}
+.top{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{font-weight:800;font-size:22px;letter-spacing:.02em;display:flex;align-items:center;gap:10px}
+.brand img{width:30px;height:30px;border-radius:9px}
+.tbtn{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:var(--muted);transition:background var(--motion-state),transform 120ms var(--spring)}
+.tbtn:hover{background:var(--surface-3)}.tbtn:active{transform:scale(.92)}
+.tbtn svg{width:22px;height:22px;fill:currentColor}
+.hero{padding:clamp(36px,9vw,96px) 0 clamp(28px,5vw,48px);text-align:center}
+.hero h1{margin:0 auto;max-width:18ch;font-size:clamp(32px,7vw,60px);line-height:1.12;font-weight:800;letter-spacing:-.01em}
+.hero h1 b{background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-theme='light'] .hero h1 b{background-image:linear-gradient(90deg,#0086a6,#6a4cff)}
+.hero p{margin:18px auto 0;max-width:34em;color:var(--muted);font-size:clamp(16px,2.4vw,19px)}
+.grid{display:grid;gap:18px;grid-template-columns:1fr;padding-bottom:48px}
+@media(min-width:720px){.grid{grid-template-columns:1fr 1fr;gap:22px}}
+.card{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;gap:14px;padding:24px;border-radius:28px;background:var(--card);border:1px solid var(--outline-soft);box-shadow:var(--shadow);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+ animation:rise 520ms var(--spring) both;animation-delay:calc(var(--i,0)*90ms + 120ms);transition:transform var(--motion-panel) var(--spring),border-color var(--motion-state)}
+.card::before{content:'';position:absolute;z-index:-1;width:260px;height:260px;border-radius:50%;inset-block-start:-110px;inset-inline-end:-90px;background:radial-gradient(closest-side,var(--glow),transparent);opacity:.55;transition:opacity var(--motion-panel)}
+.card::after{content:'';position:absolute;inset:0;border-radius:inherit;z-index:-1;background:linear-gradient(160deg,rgb(255 255 255 / .07),transparent 40%);pointer-events:none}
+@media(hover:hover){.card:hover{transform:translateY(-4px);border-color:var(--outline)}.card:hover::before{opacity:.85}}
+@keyframes rise{from{opacity:0;transform:translateY(22px) scale(.97)}}
+.card .hd{display:flex;align-items:center;gap:16px}
+.card .ic{width:68px;height:68px;border-radius:19px;box-shadow:0 8px 22px var(--glow);flex:none}
+.card h2{margin:0;font-size:26px;line-height:1.2;font-weight:800;letter-spacing:.02em;direction:ltr;text-align:start}
+.card p{margin:0;color:var(--muted);font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px;background:var(--surface-3);color:var(--muted);border:1px solid var(--outline-soft)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:11px 22px;font-weight:700;font-size:15px;transition:transform 120ms var(--spring),background var(--motion-state)}
+.btn:active{transform:scale(.95)}
+.btn.primary{background:var(--primary-grad);color:#00262f;box-shadow:var(--primary-glow)}
+:root[data-theme='light'] .btn.primary{background:linear-gradient(90deg,#0086a6,#4a63ff);color:#fff}
+.btn.tonal{background:var(--surface-3);color:var(--text)}
+.btn.tonal:hover{background:var(--outline-soft)}
+.foot{border-top:1px solid var(--outline-soft);padding:24px 0 36px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;color:var(--muted);font-size:14px}
+.foot nav{display:flex;flex-wrap:wrap;gap:8px 20px}
+.foot a{text-decoration:underline;text-underline-offset:3px}.foot a:hover{color:var(--text)}
+.center{min-height:100dvh;display:grid;place-items:center;text-align:center;padding:24px}
+.center h1{font-size:72px;margin:0;line-height:1;font-weight:800}
+.center p{color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body><main class="center"><div><h1>404</h1><p>העמוד לא נמצא.</p><a class="btn primary" href="/">לדף הבית</a></div></main></body>
+</html>
