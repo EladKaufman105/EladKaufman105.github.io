@@ -100,6 +100,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   .card.in.hov{transform:none!important}
   @keyframes fade{from{opacity:0}}
 }
+.chip-link{text-decoration:none;color:var(--primary,#3ddcff);border-color:currentColor;transition:transform .2s,background .2s}.chip-link:hover{transform:translateY(-1px);background:rgb(61 220 255 / .12)}:root[data-theme='light'] .chip-link{color:#0086a6}
 </style>
 </head>
 <body>
@@ -116,7 +117,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 // one line per tool: add a tool = add an object
 const TOOLS = [
   { name:'ONIT', icon:'/icons/onit-dark.png', iconLight:'/icons/onit-light.png', glow:'rgb(255 77 109 / .55)', desc:'עורך וידאו: טשטוש פנים, כתוביות והחלפת קול. הכול על המכשיר.',
-    chips:['אנדרואיד','אתר'], links:[{ t:'פתח באתר', href:'/face-blur/', primary:true }, { t:'אנדרואיד', href:'https://github.com/EladKaufman105/face-blur/releases' }, { t:'בטא', href:'/face-blur/beta/' }] },
+    chips:['אנדרואיד','אתר'], links:[{ t:'פתח באתר', href:'/face-blur/', primary:true }, { t:'אנדרואיד', href:'https://github.com/EladKaufman105/face-blur/releases' }], beta:'/face-blur/beta/' },
   { name:'PXIT', icon:'/icons/pxit-dark.png', iconLight:'/icons/pxit-light.png', glow:'rgb(61 220 255 / .5)', desc:'טשטוש פנים בתמונות, בודדות או כמה ביחד.',
     chips:['אתר','מתקין כאפליקציה'], links:[{ t:'פתח באתר', href:'/PXIT/', primary:true }] },
   { name:'DVLP', icon:'/icons/dvlp-dark.png', iconLight:'/icons/dvlp-light.png', glow:'rgb(255 90 54 / .5)', desc:'חדר חושך בכיס: לוקים של פילם, פיתוח RAW וסטריפים. בלי אינטרנט.',
@@ -130,7 +131,7 @@ $('tools').innerHTML = TOOLS.map((t, i) => `<article class="card" style="--glow:
   <div class="amb"></div><div class="spot"></div>
   <div class="hd"><span class="icw"><img class="ic ic-d" src="${esc(t.icon)}" alt="" width="72" height="72"><img class="ic ic-l" src="${esc(t.iconLight||t.icon)}" alt="" width="72" height="72"></span><h2>${esc(t.name)}</h2></div>
   <p>${esc(t.desc)}</p>
-  <div class="chips">${t.chips.map(c => `<span class="chip">${esc(c)}</span>`).join('')}</div>
+  <div class="chips">${t.chips.map(c => `<span class="chip">${esc(c)}</span>`).join('')}${t.beta ? `<a class="chip chip-link" href="${esc(t.beta)}">גרסת בטא ←</a>` : ''}</div>
   <div class="acts">${t.links.map(l => `<a class="btn ${l.primary ? 'primary' : 'tonal'}" href="${esc(l.href)}"${/^https?:/.test(l.href) ? ' rel="noopener"' : ''}>${esc(l.t)}${l.primary ? ARROW : ''}</a>`).join('')}</div>
 </article>`).join('');
 /* cards spring in as they scroll into view */
