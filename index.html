@@ -61,6 +61,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .center h1{font-size:72px;margin:0;line-height:1;font-weight:800}
 .center p{color:var(--muted)}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
+.ic-l{display:none}:root[data-theme='light'] .ic-l{display:block}:root[data-theme='light'] .ic-d{display:none}
 </style>
 </head>
 <body>
@@ -84,9 +85,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 const SITE_NAME = 'Elad Kaufman';   // the brand shown in the header
 // one line per tool: add a tool = add an object
 const TOOLS = [
-  { name:'ONIT', icon:'/icons/onit.png', glow:'rgb(255 77 109 / .55)', desc:'עורך וידאו: טשטוש פנים, כתוביות והחלפת קול. הכול על המכשיר.',
-    chips:['אנדרואיד','אתר'], links:[{ t:'פתח באתר', href:'/face-blur/', primary:true }, { t:'אנדרואיד', href:'https://github.com/EladKaufman105/face-blur/releases' }] },
-  { name:'PXIT', icon:'/icons/pxit.png', glow:'rgb(61 220 255 / .5)', desc:'טשטוש פנים בתמונות, בודדות או כמה ביחד.',
+  { name:'ONIT', icon:'/icons/onit-dark.png', iconLight:'/icons/onit-light.png', glow:'rgb(255 77 109 / .55)', desc:'עורך וידאו: טשטוש פנים, כתוביות והחלפת קול. הכול על המכשיר.',
+    chips:['אנדרואיד','אתר'], links:[{ t:'פתח באתר', href:'/face-blur/', primary:true }, { t:'אנדרואיד', href:'https://github.com/EladKaufman105/face-blur/releases' }, { t:'בטא', href:'/face-blur/beta/' }] },
+  { name:'PXIT', icon:'/icons/pxit-dark.png', iconLight:'/icons/pxit-light.png', glow:'rgb(61 220 255 / .5)', desc:'טשטוש פנים בתמונות, בודדות או כמה ביחד.',
     chips:['אתר','מתקין כאפליקציה'], links:[{ t:'פתח באתר', href:'/PXIT/', primary:true }] },
 ];
 const $ = id => document.getElementById(id);
@@ -94,7 +95,7 @@ $('site').textContent = SITE_NAME;
 document.title = SITE_NAME + ' | כלים';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 $('grid').innerHTML = TOOLS.map((t, i) => `<article class="card" style="--glow:${t.glow};--i:${i}">
-  <div class="hd"><img class="ic" src="${esc(t.icon)}" alt="" width="68" height="68"><h2>${esc(t.name)}</h2></div>
+  <div class="hd"><img class="ic ic-d" src="${esc(t.icon)}" alt="" width="68" height="68"><img class="ic ic-l" src="${esc(t.iconLight||t.icon)}" alt="" width="68" height="68"><h2>${esc(t.name)}</h2></div>
   <p>${esc(t.desc)}</p>
   <div class="chips">${t.chips.map(c => `<span class="chip">${esc(c)}</span>`).join('')}</div>
   <div class="acts">${t.links.map(l => `<a class="btn ${l.primary ? 'primary' : 'tonal'}" href="${esc(l.href)}"${/^https?:/.test(l.href) ? ' rel="noopener"' : ''}>${esc(l.t)}</a>`).join('')}</div>
