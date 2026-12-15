@@ -54,8 +54,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .hint svg{width:26px;height:26px;fill:currentColor;animation:bob 2s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(7px)}}
 /* cards */
-.tools{width:min(1040px,100%);margin:0 auto;padding:8vh 20px 18vh;display:grid;gap:22px;grid-template-columns:1fr}
-@media(min-width:720px){.tools{grid-template-columns:1fr 1fr;gap:26px}}
+.tools{width:min(1180px,100%);margin:0 auto;padding:8vh 20px 18vh;display:grid;gap:22px;grid-template-columns:1fr}
+@media(min-width:720px){.tools{grid-template-columns:1fr 1fr;gap:26px}.tools .card:last-child:nth-child(odd){grid-column:1/-1}}
+@media(min-width:1100px){.tools{grid-template-columns:repeat(3,1fr);gap:24px}.tools .card:last-child:nth-child(odd){grid-column:auto}}
 .card{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;gap:14px;padding:26px;border-radius:30px;background:var(--card);border:1px solid var(--outline-soft);box-shadow:var(--shadow);
  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);opacity:0;transform:translateY(40px) scale(.95);
  transition:transform .6s var(--spring),border-color .3s,box-shadow .4s,opacity .6s var(--ease);transition-delay:calc(var(--i)*110ms),0s,0s,calc(var(--i)*110ms)}
@@ -118,6 +119,8 @@ const TOOLS = [
     chips:['אנדרואיד','אתר'], links:[{ t:'פתח באתר', href:'/face-blur/', primary:true }, { t:'אנדרואיד', href:'https://github.com/EladKaufman105/face-blur/releases' }, { t:'בטא', href:'/face-blur/beta/' }] },
   { name:'PXIT', icon:'/icons/pxit-dark.png', iconLight:'/icons/pxit-light.png', glow:'rgb(61 220 255 / .5)', desc:'טשטוש פנים בתמונות, בודדות או כמה ביחד.',
     chips:['אתר','מתקין כאפליקציה'], links:[{ t:'פתח באתר', href:'/PXIT/', primary:true }] },
+  { name:'DVLP', icon:'/icons/dvlp-dark.png', iconLight:'/icons/dvlp-light.png', glow:'rgb(255 90 54 / .5)', desc:'חדר חושך בכיס: לוקים של פילם, פיתוח RAW וסטריפים. בלי אינטרנט.',
+    chips:['אנדרואיד','אתר'], links:[{ t:'פתח באתר', href:'/DVLP/', primary:true }, { t:'אנדרואיד', href:'https://github.com/EladKaufman105/dvlp/releases/latest' }] },
 ];
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
