@@ -2,7 +2,8 @@
 <html lang="he" dir="rtl" data-theme="dark">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0B0D1C"><link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png"><link rel="icon" type="image/png" sizes="64x64" href="/icons/favicon-64.png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
-<script>try{var t=localStorage.getItem('hub.theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>(function(){var m='auto';try{var t=localStorage.getItem('hub.theme');if(t==='light'||t==='dark')m=t}catch(e){}
+var d=m==='auto'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):m;document.documentElement.dataset.theme=d;document.documentElement.dataset.mode=m})()</script>
 <title>העמוד לא נמצא</title>
 <style>@font-face{font-family:'Allo Hebrew';src:url(/face-blur/home/fonts/allo-hebrew.woff2) format('woff2');font-weight:300 900;font-display:swap}
 :root{--coral:#ff4d6d;--cyan:#3ddcff;--violet:#8b6cff;--amber:#ffc53d;
